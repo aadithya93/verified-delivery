@@ -1,0 +1,13 @@
+{
+  "name": "verified-delivery",
+  "displayName": "Verified Delivery",
+  "version": "1.0.0",
+  "description": "Always-on engineering communication style, everyday guardrails, read-only adversarial PR reviews with Validity Reports, and phased delivery playbooks for small fixes through multi-phase builds.",
+  "author": "aadithya93",
+  "repository": "https://github.com/aadithya93/verified-delivery",
+  "suggestedPrompts": [
+    "Explain how this works first before changing anything",
+    "Run a read-only Carbon adversarial review on this branch and present a Validity Report",
+    "Plan the next phase with a probe-first check, isolated branch, and verification gates"
+  ]
+}
