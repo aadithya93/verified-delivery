@@ -21,14 +21,7 @@ projects.
   sequences), parallel isolated worktrees, offline regression testing, and
   hard-stop approval gates for production migrations and secrets.
 
-## Publishing to GitHub (Once Reviewed)
-
-```bash
-cd ~/.gemini/config/plugins/verified-delivery
-gh repo create aadithya93/verified-delivery --private --source=. --push
-```
-
-## Installing on Remote Machines
+## Installing on Local & Remote Machines
 
 ### Option A — Antigravity CLI (recommended)
 
@@ -37,19 +30,51 @@ agy plugin install https://github.com/aadithya93/verified-delivery
 agy plugin list
 ```
 
-### Option B — Direct Git Clone (any remote machine)
+### Option B — Direct Git Clone
 
 ```bash
 git clone https://github.com/aadithya93/verified-delivery.git ~/.gemini/config/plugins/verified-delivery
 ```
 
-### Updating on Remote Machines
+### Updating
 
 ```bash
-git -C ~/.gemini/config/plugins/verified-delivery pull
+git -C ~/.gemini/config/plugins/verified-delivery pull --ff-only
 ```
 
-### Local Strict Validation
+## Using in Antigravity Remote Agents (Cloud Sandboxes)
+
+Cloud sandboxes do not copy local plugins from `~/.gemini/config/plugins/`, so
+include the plugin via one of two options:
+
+### Option 1 — Vendored in the Project Repo via `git subtree` (works even offline)
+
+```bash
+git subtree add --prefix=.agents/plugins/verified-delivery \
+  https://github.com/aadithya93/verified-delivery.git main --squash
+```
+
+Update later with:
+
+```bash
+git subtree pull --prefix=.agents/plugins/verified-delivery \
+  https://github.com/aadithya93/verified-delivery.git main --squash
+```
+
+### Option 2 — Pull on Cloud Startup (`/env-setup` or `.agents/environment.json`)
+
+Ensure `github.com` is allowed in the project's cloud network settings, then
+add:
+
+```bash
+if [ ! -d ~/.gemini/config/plugins/verified-delivery ]; then
+  git clone --depth 1 https://github.com/aadithya93/verified-delivery.git ~/.gemini/config/plugins/verified-delivery
+else
+  git -C ~/.gemini/config/plugins/verified-delivery pull --ff-only || true
+fi
+```
+
+## Local Strict Validation
 
 ```bash
 agy plugin validate --strict ~/.gemini/config/plugins/verified-delivery
